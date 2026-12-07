@@ -1,0 +1,121 @@
+/* Emberfield Cup — page chrome around the canvas. The game itself is drawn on canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #0b1f14;
+  color: #f2f7f0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#stage {
+  position: relative;
+  width: min(1280px, 100vw);
+  margin-top: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  border-radius: 10px;
+  overflow: hidden;
+}
+#game { display: block; width: 100%; height: auto; background: #123f22; cursor: crosshair; }
+footer {
+  width: min(1280px, 100vw);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 4px 18px;
+  font-size: 13px;
+  color: #b9d6c2;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 18, 10, 0.72);
+  backdrop-filter: blur(2px);
+}
+.overlay.hidden { display: none; }
+.panel {
+  width: min(680px, 92%);
+  text-align: center;
+  background: linear-gradient(180deg, #10331d, #0a2213);
+  border: 2px solid #f5c542;
+  border-radius: 16px;
+  padding: 26px 30px 22px;
+  box-shadow: 0 12px 44px rgba(0, 0, 0, 0.6);
+}
+.kicker { letter-spacing: 3px; font-size: 12px; color: #f5c542; font-weight: 700; }
+.panel h1 {
+  margin: 8px 0 4px;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 0 3px 0 #7a1d1d, 0 8px 22px rgba(0, 0, 0, 0.6);
+}
+.tagline { margin: 6px 0 14px; font-size: 16px; color: #d8ecd9; }
+.teams { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 10px 0 16px; }
+.team { display: flex; flex-direction: column; gap: 2px; }
+.team .dot { width: 26px; height: 26px; border-radius: 50%; margin: 0 auto 4px; border: 3px solid #fff; }
+.team.home .dot { background: #e63946; }
+.team.away .dot { background: #277da1; }
+.team strong { font-size: 18px; }
+.team em { font-style: normal; font-size: 12px; color: #a9c8ae; }
+.vs { font-weight: 800; color: #f5c542; font-size: 20px; }
+.options { display: flex; justify-content: center; gap: 22px; margin-bottom: 16px; }
+.options label { font-size: 13px; color: #cfe6d2; display: flex; flex-direction: column; gap: 5px; }
+.options select {
+  font: inherit;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #4c7a58;
+  background: #0e2a18;
+  color: #fff;
+}
+button {
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #1c1200;
+  background: linear-gradient(180deg, #ffd964, #f5b81e);
+  border: none;
+  border-radius: 10px;
+  padding: 13px 26px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #a67c00, 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+button:hover { filter: brightness(1.07); }
+button:active { transform: translateY(2px); box-shadow: 0 2px 0 #a67c00; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #d8ecd9;
+}
+.controls b { color: #ffd964; }
+.hint { font-size: 13px; color: #a9c8ae; margin: 12px 0 0; }
+.bigscore { font-size: 64px; font-weight: 900; margin: 6px 0; color: #fff; }
+.bigscore .dash { color: #f5c542; padding: 0 10px; }
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; }

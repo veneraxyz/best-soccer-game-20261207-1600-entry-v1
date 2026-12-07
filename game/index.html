@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfield Cup — Street Soccer Showdown</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <div class="kicker">EMBERFIELD ARENA &middot; NIGHT UNDER THE LIGHTS</div>
+      <h1>EMBERFIELD CUP</h1>
+      <p class="tagline">Five-a-side street soccer. Shape the move, don't chase the ball.</p>
+      <div class="teams">
+        <div class="team home"><span class="dot"></span><strong>Crimson Comets</strong><em>you &middot; red</em></div>
+        <div class="vs">VS</div>
+        <div class="team away"><span class="dot"></span><strong>Azure Falcons</strong><em>CPU &middot; blue</em></div>
+      </div>
+      <div class="options">
+        <label>Difficulty
+          <select id="difficulty">
+            <option value="amateur" selected>Amateur</option>
+            <option value="pro">Pro</option>
+            <option value="world">World Class</option>
+          </select>
+        </label>
+        <label>Match length
+          <select id="matchLength">
+            <option value="60">1 minute</option>
+            <option value="120" selected>2 minutes</option>
+            <option value="180">3 minutes</option>
+          </select>
+        </label>
+      </div>
+      <button id="startBtn" type="button">KICK OFF &mdash; press Enter</button>
+      <div class="controls">
+        <span><b>WASD / Arrows</b> move</span>
+        <span><b>Space / X</b> pass</span>
+        <span><b>Shift / C</b> shoot</span>
+        <span><b>Click</b> pass toward cursor</span>
+        <span><b>P</b> pause &nbsp;<b>R</b> restart</span>
+      </div>
+      <p class="hint">Stamina matters: sprinting and chasing drain it, passing keeps it. A tired shot is a weak shot.</p>
+    </div>
+  </div>
+
+  <div id="fulltime" class="overlay hidden">
+    <div class="panel">
+      <div class="kicker">FULL TIME &middot; EMBERFIELD ARENA</div>
+      <h1 id="resultTitle">FULL TIME</h1>
+      <p id="resultLine" class="tagline"></p>
+      <div id="resultScore" class="bigscore"></div>
+      <p id="resultStats" class="hint"></p>
+      <button id="againBtn" type="button">PLAY AGAIN &mdash; press R</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+<footer>
+  <span>Emberfield Cup &mdash; an original five-a-side soccer game. No network, no trackers, just football.</span>
+  <span>WASD move &middot; Space/X pass &middot; Shift/C shoot &middot; Click pass to cursor</span>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
